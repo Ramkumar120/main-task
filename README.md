@@ -1,66 +1,84 @@
-# nodejs-getting-started
+🚀 Node.js App Deployment
 
-A barebones Node.js app using [Express](https://expressjs.com/).
+🔗 Live URL
+  http://my-clb-230283161.us-east-1.elb.amazonaws.com/
 
-This application supports the tutorials for both the [Cedar and Fir generations](https://devcenter.heroku.com/articles/generations) of the Heroku platform. You can check them out here:
 
-* [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs)
-* [Getting Started on Heroku Fir with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs-fir)
+---
 
-## Running Locally
+📌 Overview
 
-Make sure you have [Node.js](http://nodejs.org/) and the [Heroku CLI](https://cli.heroku.com/) installed.
+This project demonstrates deployment of a simple Node.js application using Docker on AWS EC2, exposed via a Load Balancer.
 
-```sh
-$ git clone https://github.com/heroku/nodejs-getting-started.git # or clone your own fork
-$ cd nodejs-getting-started
-$ npm install
-$ npm start
-```
+---
 
-Your app should now be running on [localhost:5006](http://localhost:5006/).
+🏗️ Architecture:
 
-## Deploying to Heroku
+User → Load Balancer → EC2 → Docker Container → Node.js App
 
-Using resources for this example app counts towards your usage. [Delete your app](https://devcenter.heroku.com/articles/heroku-cli-commands#heroku-apps-destroy) and [database](https://devcenter.heroku.com/articles/heroku-postgresql#removing-the-add-on) as soon as you are done experimenting to control costs.
+---
 
-### Deploy on [Cedar][cedar]
+⚙️ Setup Details
 
-By default, apps use Eco dynos on [Cedar][cedar] if you are subscribed to Eco. Otherwise, it defaults to Basic dynos. The 
-Eco dynos plan is shared across all Eco dynos in your account and is recommended if you plan on deploying many small apps 
-to Heroku. Learn more about our low-cost plans [here](https://blog.heroku.com/new-low-cost-plans).
+1. Server
 
-Eligible students can apply for platform credits through our new [Heroku for GitHub Students program](https://blog.heroku.com/github-student-developer-program).
+- AWS EC2 (Ubuntu)
+- Security Groups configured for HTTP access
 
-```
-$ heroku create
-$ git push heroku main
-$ heroku open
-```
+2. Application:
 
-### Deploy on [Fir][fir]
+- Node.js app running on port 5006
 
-By default, apps on [Fir][fir] use 1X-Classic dynos. To create an app on [Fir][fir] you'll need to 
-[create a private space](https://devcenter.heroku.com/articles/working-with-private-spaces#create-a-private-space)
-first.
+3. Containerization:
 
-```
-$ heroku spaces:create <space-name> --team <team-name> --generation fir
-$ heroku create --space <space-name>
-$ git push heroku main
-$ heroku open
-```
+- Docker used to build and run the application
+- Image pushed to Docker Hub
 
-## Documentation
+4. Deployment:
 
-For more information about using Node.js on Heroku, see these Dev Center articles:
+- Docker container running on EC2
+- Port mapping: 5006 → 5006
 
-- [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs)
-- [Getting Started on Heroku Fir with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs-fir)
-- [Heroku Node.js Support](https://devcenter.heroku.com/articles/nodejs-support)
-- [Node.js on Heroku](https://devcenter.heroku.com/categories/nodejs)
-- [Best Practices for Node.js Development](https://devcenter.heroku.com/articles/node-best-practices)
-- [Using WebSockets on Heroku with Node.js](https://devcenter.heroku.com/articles/node-websockets)
+5. Load Balancer
 
-[cedar]: https://devcenter.heroku.com/articles/generations#cedar
-[fir]: https://devcenter.heroku.com/articles/generations#fir
+- Classic Load Balancer
+- Listener: 80 → 5006
+- Health check configured
+
+---
+
+🔄 CI/CD Pipeline:
+
+- Jenkins pipeline used
+- Steps:
+  - Code checkout
+  - Install dependencies
+  - Docker build & push
+  - Trivy security scan
+  - Container deployment
+
+---
+
+How to Run Locally:
+
+git clone https://github.com/Ramkumar120/main-task.git
+cd main-task
+npm install
+npm start
+
+---
+
+🐳 Docker Commands
+
+docker build -t ramkumar1999/my-nodejs:v1.0 .
+docker run -itd -p 5006:5006 ramkumar1999/my-nodejs:v1.0
+
+---
+
+⚠️ Notes
+
+- Current deployment uses a simple container replacement strategy
+- This may cause minimal downtime
+- In production, blue-green or rolling deployments can be used to avoid downtime
+
+---
