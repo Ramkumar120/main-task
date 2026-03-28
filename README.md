@@ -59,7 +59,7 @@ User → Load Balancer → EC2 → Docker Container → Node.js App
 
 ---
 
-How to Run Locally:
+🛠️ How to Run Locally
 
 git clone https://github.com/Ramkumar120/main-task.git
 cd main-task
@@ -71,7 +71,7 @@ npm start
 🐳 Docker Commands
 
 docker build -t ramkumar1999/my-nodejs:v1.0 .
-docker run -itd -p 5006:5006 ramkumar1999/my-nodejs:v1.0
+docker run -d -p 5006:5006 ramkumar1999/my-nodejs:v1.0
 
 ---
 
