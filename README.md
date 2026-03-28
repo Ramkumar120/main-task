@@ -1,6 +1,6 @@
 🚀 Node.js App Deployment
 
-🔗 Live URL 
+🔗 Live URL:  
       http://my-clb-230283161.us-east-1.elb.amazonaws.com/
 
 
